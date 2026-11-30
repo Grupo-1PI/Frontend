@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { X } from "lucide-react";
 
 export function BaseModal({
@@ -14,6 +15,13 @@ export function BaseModal({
   loading = false,
   showFooter = true,
 }) {
+  useEffect(() => {
+    if (!isOpen) return;
+    const aoTeclar = (e) => { if (e.key === "Escape") onClose?.(); };
+    document.addEventListener("keydown", aoTeclar);
+    return () => document.removeEventListener("keydown", aoTeclar);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const confirmBtnClass =
@@ -23,13 +31,19 @@ export function BaseModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs">
-      <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-[24px] bg-white p-8 shadow-2xl">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={title || "Janela"}
+        className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-[24px] bg-white p-8 shadow-2xl"
+      >
         <button
           type="button"
           onClick={onClose}
+          aria-label="Fechar"
           className="absolute top-6 right-6 text-gray-400 hover:text-gray-600 transition"
         >
-          <X size={20} />
+          <X size={20} aria-hidden="true" />
         </button>
 
         {title && (
