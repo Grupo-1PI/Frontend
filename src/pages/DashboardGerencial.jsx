@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { CalendarDays, CalendarX, Users, UserPlus, Sparkles } from "lucide-react";
+import { CalendarDays, CalendarX, Users, UserPlus } from "lucide-react";
 import AgendaHeader from "../components/AgendaHeader";
 import AcessoNegado from "../components/AcessoNegado";
 import { GraficoSemana, GraficoServicos, GraficoRetorno } from "../components/DashboardGraficos";
@@ -53,7 +53,7 @@ export function DashboardGerencial() {
     { titulo: "Agendamentos no período", valor: atual.total == null ? "—" : formatar(atual.total), detalhe: atual.total == null ? "Dado indisponível" : comparar(atual.total, dados.anterior.total), Icone: CalendarDays, cor: "verde" },
     { titulo: "Taxa de cancelamento", valor: atual.total == null || atual.cancelamentos == null ? "—" : `${formatar(atual.total ? atual.cancelamentos / atual.total * 100 : 0)}%`, detalhe: atual.cancelamentos == null ? "Dado indisponível" : `${atual.cancelamentos} cancelamentos`, Icone: CalendarX, cor: "laranja" },
     { titulo: "Pacientes ativos", valor: atual.ativos == null ? "—" : formatar(atual.ativos), detalhe: atual.ativos == null ? "Dado indisponível" : comparar(atual.ativos, dados.anterior.ativos), Icone: Users, cor: "roxo" },
-    { titulo: "Novos pacientes", valor: atual.novos == null ? "—" : formatar(atual.novos), detalhe: atual.novos == null ? "Aguardando dados do backend" : comparar(atual.novos, dados.anterior.novos), Icone: UserPlus, cor: "verde" },
+    { titulo: "Novos pacientes", valor: atual.novos == null ? "—" : formatar(atual.novos), detalhe: atual.novos == null ? "Dado indisponível" : comparar(atual.novos, dados.anterior.novos), Icone: UserPlus, cor: "verde" },
   ] : [];
   return <div className="dashboard-page">
     <AgendaHeader variante="dashboard" nome={usuario?.nome ?? "Gestão"} subtitulo="Dashboard" showNav onSair={async () => { await logout(); navigate("/login"); }} />
@@ -63,7 +63,7 @@ export function DashboardGerencial() {
         {aberto && <form className="dashboard-filtro" onKeyDown={e => { if (e.key === "Escape") setAberto(false); }} onSubmit={e => { e.preventDefault(); if (valido) { setPeriodo({ ...rascunho }); setAberto(false); } }}>
           <label>Início<input type="date" required value={rascunho.inicio} onChange={e => setRascunho({ ...rascunho, inicio: e.target.value })} /></label>
           <label>Fim<input type="date" required min={rascunho.inicio} value={rascunho.fim} onChange={e => setRascunho({ ...rascunho, fim: e.target.value })} /></label>
-          {!valido && <small role="alert">Selecione um intervalo válido de até 367 dias.</small>}
+          {!valido && <small role="alert">Selecione um intervalo válido de até 366 dias.</small>}
           <button className="dashboard-botao" disabled={!valido}>Aplicar período</button>
         </form>}
       </div></div>
@@ -76,7 +76,6 @@ export function DashboardGerencial() {
         </div>
         <p className="dashboard-legenda">Novos pacientes: primeiro atendimento finalizado no período. Retorno: pacientes atendidos na semana com atendimento finalizado antes dela. Comparação com o intervalo anterior de mesma duração.</p>
       </>}
-      <div className="dashboard-insights"><button className="dashboard-botao" disabled title="Integração de IA ainda não disponível"><Sparkles size={18} />Insights da IA</button><small>Em breve</small></div>
     </main>
   </div>;
 }

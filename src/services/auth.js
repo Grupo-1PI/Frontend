@@ -1,17 +1,18 @@
 import { api } from "../provider/api";
 
-const TOKEN_KEY = "taotenshin_token";
 const USUARIO_KEY = "taotenshin_usuario";
 
 /**
- * POST /usuarios/login — autentica e guarda o token JWT + dados do usuário
+ * POST /usuarios/login — autentica e guarda os dados do usuário
  * (retornados pelo schema "Usuário - Token": usuarioId, nome, email, clienteId,
  * funcionarioId, tipo, cargo, permissoes) no localStorage.
+ *
+ * A sessão é mantida pelo cookie HTTP-only `authToken` definido pelo back-end;
+ * como `withCredentials: true` já é enviado em toda requisição (ver
+ * src/provider/api.js), nenhuma cópia do JWT é guardada no cliente.
  */
 export async function login(email, senha) {
   const { data } = await api.post("/usuarios/login", { email, senha });
-  // O back-end também seta um cookie HTTP-only; guardamos uma cópia acessível
-  // via JS para o interceptor do axios anexar o header Authorization.
   localStorage.setItem(USUARIO_KEY, JSON.stringify(data));
   return data;
 }
@@ -27,7 +28,6 @@ export async function logout() {
   try {
     await api.post("/usuarios/logout");
   } finally {
-    localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(USUARIO_KEY);
   }
 }
@@ -44,7 +44,7 @@ export function getUsuarioLogado() {
 }
 
 export function isAutenticado() {
-  return !!localStorage.getItem(TOKEN_KEY);
+  return !!getUsuarioLogado();
 }
 
 export function temPermissao(permissaoRequerida) {

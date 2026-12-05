@@ -44,6 +44,8 @@ export const podeGerenciarEspecialidades = () =>
 export const podeGerenciarAgendamentos = () =>
   temPermissao("CRUD_AGENDAMENTO") || temPermissao("Agendamentos");
 
+export { temPermissao };
+
 /** Só entra em Gerenciamento quem tem ao menos um dos cadastros. */
 export const podeGerenciarAlgumCadastro = () =>
   podeGerenciarCargos() ||

@@ -31,6 +31,10 @@ export const alerta = {
   /** Pop-up de confirmacao. Resolve true quando o usuario confirma. */
   confirmar: (mensagem, opcoes = {}) =>
     new Promise((resolver) => {
+      if (ouvintesConfirmacao.size === 0) {
+        resolver(false);
+        return;
+      }
       sequencia += 1;
       const pedido = {
         id: `confirmacao-${sequencia}`,
