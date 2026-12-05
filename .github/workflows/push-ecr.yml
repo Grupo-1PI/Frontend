@@ -68,7 +68,7 @@ jobs:
       - name: Build e Push da Imagem
         uses: docker/build-push-action@v6
         with:
-          context: Frontend/
+          context: .
           push: true
           no-cache: true
           tags: |
