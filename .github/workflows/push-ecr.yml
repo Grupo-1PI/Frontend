@@ -19,6 +19,8 @@ on:
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
+    env:
+      NODE_OPTIONS: --no-deprecation
 
     steps:
       # 1. Baixa o código da branch production
@@ -66,7 +68,7 @@ jobs:
       - name: Build e Push da Imagem
         uses: docker/build-push-action@v6
         with:
-          context: Frontend/
+          context: .
           push: true
           no-cache: true
           tags: |
