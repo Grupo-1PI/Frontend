@@ -19,6 +19,8 @@ on:
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
+    env:
+      NODE_OPTIONS: --no-deprecation
 
     steps:
       # 1. Baixa o código da branch production

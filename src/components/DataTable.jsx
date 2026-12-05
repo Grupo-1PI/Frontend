@@ -28,6 +28,7 @@ export function DataTable({
                 value={searchTerm}
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder={searchPlaceholder}
+                aria-label={searchPlaceholder}
                 className="w-full rounded-xl border border-gray-200 bg-gray-50/50 pl-10 pr-4 py-2.5 text-sm text-[#333E33] outline-none focus:border-[#333E33] transition"
               />
             </div>
@@ -87,8 +88,9 @@ export function DataTable({
                             onClick={() => onEdit(item)}
                             className="p-2 text-gray-500 hover:text-[#333E33] hover:bg-gray-100 rounded-lg transition"
                             title="Editar"
+                            aria-label="Editar"
                           >
-                            <Edit2 size={16} />
+                            <Edit2 size={16} aria-hidden="true" />
                           </button>
                         )}
                         {onDelete && (
@@ -97,8 +99,9 @@ export function DataTable({
                             onClick={() => onDelete(item)}
                             className="p-2 text-gray-400 hover:text-status-cancelado hover:bg-red-50 rounded-lg transition"
                             title="Excluir"
+                            aria-label="Excluir"
                           >
-                            <Trash2 size={16} />
+                            <Trash2 size={16} aria-hidden="true" />
                           </button>
                         )}
                       </td>

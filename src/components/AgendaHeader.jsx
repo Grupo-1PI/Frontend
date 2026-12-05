@@ -73,9 +73,10 @@ export function AgendaHeader({ nome, subtitulo, onSair, showNav = false, variant
               type="button"
               onClick={() => setShowLogoutModal(true)}
               title="Sair"
+              aria-label="Sair"
               className="rounded-xl p-2 text-gray-500 transition hover:bg-gray-200/60 hover:text-status-cancelado"
             >
-              <LogOut size={18} />
+              <LogOut size={18} aria-hidden="true" />
             </button>
           </div>
         </div>

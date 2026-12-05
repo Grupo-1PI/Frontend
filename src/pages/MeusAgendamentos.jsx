@@ -18,6 +18,7 @@ export function MeusAgendamentos() {
   const [agendamentos, setAgendamentos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [tentativa, setTentativa] = useState(0);
   const [cancelamentoSelecionado, setCancelamentoSelecionado] = useState(null);
 
   useEffect(() => {
@@ -26,11 +27,18 @@ export function MeusAgendamentos() {
       return;
     }
 
+    if (!usuario.clienteId) {
+      return;
+    }
+
     let ativo = true;
 
     listarAgendamentosDoCliente(usuario.clienteId)
       .then((data) => {
-        if (ativo) setAgendamentos(data);
+        if (ativo) {
+          setAgendamentos(data);
+          setError(null);
+        }
       })
       .catch((err) => {
         if (ativo) setError(err);
@@ -42,7 +50,7 @@ export function MeusAgendamentos() {
     return () => {
       ativo = false;
     };
-  }, [usuario]);
+  }, [usuario, tentativa]);
 
   const futuros = useMemo(
     () =>
@@ -62,8 +70,15 @@ export function MeusAgendamentos() {
 
   if (error) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-brand-bg px-6 text-center text-status-cancelado">
-        Não foi possível carregar seus agendamentos. Verifique se a API está rodando.
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-brand-bg px-6 text-center">
+        <p className="text-sm text-status-cancelado">Não foi possível carregar seus agendamentos. Tente novamente.</p>
+        <button
+          type="button"
+          onClick={() => { setError(null); setLoading(true); setTentativa((t) => t + 1); }}
+          className="btn-login px-8"
+        >
+          Tentar novamente
+        </button>
       </div>
     );
   }
@@ -79,6 +94,11 @@ export function MeusAgendamentos() {
 
         {loading ? (
           <div className="py-10 text-center text-sm text-brand-muted">Carregando agendamentos...</div>
+        ) : !usuario?.clienteId ? (
+          <div>
+            <h2 className="font-heading mb-3.5 text-lg font-semibold text-brand-text">Próximos agendamentos</h2>
+            <EmptyState texto="Sua conta ainda não possui agendamentos. Agende sua primeira consulta." />
+          </div>
         ) : (
           <div>
             <h2 className="font-heading mb-3.5 text-lg font-semibold text-brand-text">Próximos agendamentos</h2>

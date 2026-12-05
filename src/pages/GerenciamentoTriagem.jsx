@@ -17,7 +17,7 @@ import {
   deletarTriagemPergunta,
   listarEspecialidades 
 } from "../services/agendamentos";
-import { Plus, Edit2, Trash2, AlertTriangle, HelpCircle } from "lucide-react";
+import { AlertTriangle, HelpCircle, ChevronRight } from "lucide-react";
 import TriagemTreeView from "../components/TriagemTreeView";
 
 export function GerenciamentoTriagem() {
@@ -49,10 +49,6 @@ export function GerenciamentoTriagem() {
   const carregarDados = useCallback(async () => {
     try {
       const [pergData, espData] = await Promise.all([listarTriagemPerguntas(), listarEspecialidades()]);
-      console.log('[GerenciamentoTriagem] API response:', { 
-        perguntas: pergData?.map(p => ({ id: p.id, texto: p.texto, raiz: p.raiz, respostas: p.respostas })),
-        especialidades: espData 
-      });
       setPerguntas(pergData);
       setEspecialidades(espData);
     } catch (err) {

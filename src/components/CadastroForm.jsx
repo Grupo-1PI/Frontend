@@ -13,7 +13,7 @@ function CadastroForm({
   enviando = false,
 }) {
   return (
-    <form className="h-full flex flex-col items-center justify-center px-10">
+    <form className="h-full flex flex-col items-center justify-center px-10" onSubmit={(e) => { e.preventDefault(); if (enviando) return; step === 1 ? onContinue() : onSubmit(); }}>
       <h1 className="font-heading text-4xl font-bold text-text-dark">
         Criar Conta
       </h1>
@@ -41,11 +41,11 @@ function CadastroForm({
           <>
             <div className="grid grid-cols-[1fr_0.7fr] gap-6 w-full">
               <FloatingInput name="cep" label="CEP" value={form.cep} onChange={onChange} onBlur={onCepBlur} error={errors.cep} />
-              <FloatingInput name="uf" label="UF" value={form.uf} onChange={onChange} disabled error={errors.uf} />
+              <FloatingInput name="uf" label="UF" value={form.uf} onChange={onChange} error={errors.uf} />
             </div>
-            <FloatingInput name="cidade" label="Cidade" value={form.cidade} onChange={onChange} disabled error={errors.cidade} />
-            <FloatingInput name="bairro" label="Bairro" value={form.bairro} onChange={onChange} disabled error={errors.bairro} />
-            <FloatingInput name="logradouro" label="Logradouro" value={form.logradouro} onChange={onChange} disabled error={errors.logradouro} />
+            <FloatingInput name="cidade" label="Cidade" value={form.cidade} onChange={onChange} error={errors.cidade} />
+            <FloatingInput name="bairro" label="Bairro" value={form.bairro} onChange={onChange} error={errors.bairro} />
+            <FloatingInput name="logradouro" label="Logradouro" value={form.logradouro} onChange={onChange} error={errors.logradouro} />
             <FloatingInput name="numero" label="Número" value={form.numero} onChange={onChange} error={errors.numero} />
             <FloatingInput name="complemento" label="Complemento" value={form.complemento} onChange={onChange} />
           </>
@@ -54,7 +54,7 @@ function CadastroForm({
 
       <div className="flex gap-3 mt-6">
         {step === 2 && <button type="button" onClick={onBack} className="btn-login bg-[#6B7280] hover:bg-[#4B5563]">Voltar</button>}
-        <button type="button" disabled={enviando} onClick={step === 1 ? onContinue : onSubmit} className="btn-login disabled:opacity-60">
+        <button type="submit" disabled={enviando} className="btn-login disabled:opacity-60">
           {step === 1 ? "Continuar" : enviando ? "Enviando..." : "Finalizar"}
         </button>
       </div>

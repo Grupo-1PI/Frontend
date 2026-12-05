@@ -10,6 +10,8 @@ import { formatDateBR, extrairData, extrairHora } from "../utils/agenda";
 function CardAgendamentoCliente({ agendamento, onCancelar, historico }) {
   const nomeServico = agendamento.servicos?.[0] || "Procedimento a definir";
   const nomeFuncionario = agendamento.funcionarios?.[0];
+  const inicio = agendamento.dataHoraInicio ?? "";
+  const fim = agendamento.dataHoraFim ?? "";
   const podeCancel = !historico && (agendamento.statusNome || "").toLowerCase() !== "cancelado";
 
   return (
@@ -18,10 +20,10 @@ function CardAgendamentoCliente({ agendamento, onCancelar, historico }) {
         <div className="text-[15px] font-semibold text-brand-text">{nomeServico}</div>
         <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-brand-muted">
           <span className="flex items-center gap-1">
-            <Calendar size={13} /> {formatDateBR(extrairData(agendamento.dataHoraInicio))}
+            <Calendar size={13} /> {inicio ? formatDateBR(extrairData(inicio)) : "Data a definir"}
           </span>
           <span className="flex items-center gap-1">
-            <Clock size={13} /> {extrairHora(agendamento.dataHoraInicio)} – {extrairHora(agendamento.dataHoraFim)}
+            <Clock size={13} /> {inicio ? extrairHora(inicio) : "--:--"} – {fim ? extrairHora(fim) : "--:--"}
           </span>
           {agendamento.salaDescricao && (
             <span className="flex items-center gap-1">
