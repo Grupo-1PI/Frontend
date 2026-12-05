@@ -51,7 +51,7 @@ function App() {
           <Route path="/disponibilidade" element={<DisponibilidadeEquipe />} />
           <Route path="/dashboard" element={<DashboardGerencial />} />
           <Route path="/agendamentos" element={<AgendaClinica />} />
-          <Route path="*" element={<Navigate to="/login" replace />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
     </>

@@ -10,8 +10,9 @@ import PeriodoIntervalo from "../components/PeriodoIntervalo";
 import AcessoNegado from "../components/AcessoNegado";
 import CalendarioMensal from "../components/CalendarioMensal";
 import { alerta } from "../utils/alerta";
-import { getUsuarioLogado, logout, temPermissao } from "../services/auth";
+import { getUsuarioLogado, logout } from "../services/auth";
 import { podeVerAgendamentos } from "../services/permissoes";
+import { temPermissao } from "../services/auth";
 import { listarAgendamentosDoPeriodo, criarAgendamento, listarClientes, listarServicos, listarFuncionarios, listarSalas, excluirAgendamento, atualizarStatusAgendamento, consultarHorarios } from "../services/agendamentos";
 import { addDiasISO, diasDoPeriodo, formatarDataHoraLocal, semanaAtual, primeiroDiaDoMes, todayISO, formatDateLong } from "../utils/agenda";
 

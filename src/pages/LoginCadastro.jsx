@@ -165,6 +165,8 @@ function LoginCadastro({ initialMode = "login" }) {
       ...prev,
       [name]: "",
     }));
+
+    setErroGeral(null);
   }
 
   async function handleCadastro() {
@@ -192,15 +194,23 @@ function LoginCadastro({ initialMode = "login" }) {
 
     try {
       await cadastrar(payload);
-      // Após cadastrar, loga automaticamente com as credenciais recém-criadas.
-      await login(form.emailCadastro, form.senhaCadastro);
-      navigate("/meusAgendamentos");
     } catch (err) {
       setErroGeral(
         err.response?.status === 400
           ? "Não foi possível concluir o cadastro. Confira os dados informados."
           : "Erro ao cadastrar. Tente novamente em instantes."
       );
+      setEnviando(false);
+      return;
+    }
+
+    // Cadastro ok: tenta logar automaticamente com as credenciais recém-criadas.
+    try {
+      await login(form.emailCadastro, form.senhaCadastro);
+      navigate("/meusAgendamentos");
+    } catch {
+      abrirLogin();
+      setErroGeral("Conta criada com sucesso! Faça login para continuar.");
     } finally {
       setEnviando(false);
     }

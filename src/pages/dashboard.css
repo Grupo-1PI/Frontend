@@ -30,8 +30,6 @@
 .dashboard-trilho { height:7px; border-radius:8px; background:#def0cf; overflow:hidden; }
 .dashboard-trilho>div { height:100%; border-radius:8px; }
 .dashboard-legenda { font-size:11px; opacity:.8; margin-top:14px; max-width:900px; }
-.dashboard-insights { display:flex; align-items:center; flex-direction:column; gap:6px; margin-top:26px; }
-.dashboard-insights small { font-size:11px; }
 .dashboard-mensagem { padding:80px 0; text-align:center; }
 .dashboard-mensagem button { margin-top:16px; }
 .dashboard-vazio { font-size:13px; padding:20px 0; }
