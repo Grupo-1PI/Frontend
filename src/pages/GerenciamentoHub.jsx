@@ -55,7 +55,7 @@ export function GerenciamentoHub() {
     { title: "Especialidades", path: "/gerenciamento/especialidades", icon: Star, mostrar: podeGerenciarEspecialidades() },
     { title: "Salas", path: "/gerenciamento/salas", icon: DoorOpen, mostrar: podeGerenciarSalas() },
     { title: "Serviços", path: "/gerenciamento/servicos", icon: ClipboardList, mostrar: podeGerenciarServicos() },
-    { title: "Triagem Dinâmica", path: "/gerenciamento/triagem", icon: HelpCircle, mostrar: podeGerenciarAgendamentos() },
+    { title: "Recomendação Dinâmica", path: "/gerenciamento/triagem", icon: HelpCircle, mostrar: podeGerenciarAgendamentos() },
   ].filter((card) => card.mostrar);
 
   return (
