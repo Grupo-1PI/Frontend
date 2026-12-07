@@ -1,7 +1,19 @@
+import { useState } from "react";
+import {
+  Briefcase,
+  ClipboardList,
+  DatabaseBackup,
+  DoorOpen,
+  HelpCircle,
+  LoaderCircle,
+  Star,
+  Users,
+} from "lucide-react";
+import { api } from "../provider/api";
+import { alerta } from "../utils/alerta";
+import { getUsuarioLogado, logout, temPermissao } from "../services/auth";
 import { useNavigate } from "react-router-dom";
 import AgendaHeader from "../components/AgendaHeader";
-import { Briefcase, Users, Star, DoorOpen, ClipboardList, HelpCircle } from "lucide-react";
-import { getUsuarioLogado, logout } from "../services/auth";
 import {
   podeGerenciarCargos,
   podeGerenciarFuncionarios,
@@ -14,6 +26,27 @@ import {
 export function GerenciamentoHub() {
   const navigate = useNavigate();
   const usuario = getUsuarioLogado();
+  const [backupCarregando, setBackupCarregando] = useState(false);
+
+  const executarBackup = async () => {
+    const confirmado = await alerta.confirmar(
+      "Deseja iniciar o backup manual do banco de dados?",
+      { textoConfirmar: "Iniciar backup" }
+    );
+    if (!confirmado) return;
+
+    try {
+      setBackupCarregando(true);
+      await api.post("/backup/rotina");
+      alerta.sucesso("Backup iniciado com sucesso!");
+    } catch (erro) {
+      alerta.erro(
+        erro.response?.data?.mensagem || "Não foi possível executar o backup."
+      );
+    } finally {
+      setBackupCarregando(false);
+    }
+  };
 
   // Cada card só aparece para quem tem acesso à tela correspondente.
   const cards = [
@@ -55,6 +88,24 @@ export function GerenciamentoHub() {
           })}
         </div>
       </div>
+      {temPermissao("GERENCIAR_BACKUP") && (
+        <button
+          type="button"
+          onClick={executarBackup}
+          disabled={backupCarregando}
+          className="fixed bottom-6 right-6 z-40 flex items-center gap-3 rounded-full bg-[#333E33] px-6 py-4 text-white shadow-xl transition hover:bg-[#252E25] disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {backupCarregando ? (
+            <LoaderCircle size={22} className="animate-spin" />
+          ) : (
+            <DatabaseBackup size={22} />
+          )}
+
+          <span className="font-semibold">
+            {backupCarregando ? "Executando backup..." : "Backup manual"}
+          </span>
+        </button>
+      )}
     </div>
   );
 }
