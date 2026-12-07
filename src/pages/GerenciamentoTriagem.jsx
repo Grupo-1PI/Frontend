@@ -177,14 +177,14 @@ export function GerenciamentoTriagem() {
     <div className="min-h-screen bg-[#F5F0E6]">
       <AgendaHeader 
         nome={usuario?.nome ?? "Gestão"} 
-        subtitulo="Triagem Dinâmica" 
+        subtitulo="Recomendação Dinâmica" 
         showNav={true} 
         onSair={async () => { await logout(); navigate("/login"); }} 
       />
       
       {/* Header - com largura limitada */}
       <div className="mx-auto max-w-5xl px-5 pt-10 pb-5">
-        <ManagementHeader title="Triagem Dinâmica" buttonText="Nova pergunta" onButtonClick={handleOpenCreate} />
+        <ManagementHeader title="Recomendação Dinâmica" buttonText="Nova pergunta" onButtonClick={handleOpenCreate} />
       </div>
       
       {/* Árvore Visual - LARGURA TOTAL */}

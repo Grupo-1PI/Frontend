@@ -145,7 +145,7 @@ export async function listarFuncionariosPorEspecialidade(especialidadeId) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Triagem Dinâmica                                                    */
+/* Recomendação Dinâmica                                                    */
 /* ------------------------------------------------------------------ */
 
 export async function iniciarTriagem() {
